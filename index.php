@@ -171,15 +171,38 @@ $marcas = obtenerMarcas($conexion);
                     <p class="panel-sub mb-0">Administra, busca y exporta todo tu catálogo en un solo lugar.</p>
                 </div>
                 <div class="panel-actions">
-                    <a href="exportar_excel.php" class="btn btn-soft btn-soft-success">
-                        <i class="bi bi-file-earmark-excel-fill me-1"></i> Excel
-                    </a>
-                    <a href="exportar_pdf.php" target="_blank" class="btn btn-soft btn-soft-danger">
-                        <i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF
-                    </a>
                     <button type="button" class="btn btn-brand" id="btnAbrirCrear">
                         <i class="bi bi-plus-lg me-1"></i> Nuevo producto
                     </button>
+                </div>
+            </div>
+
+            <!-- ============ REPORTES ============ -->
+            <div class="reportes-bar">
+                <span class="reportes-title"><i class="bi bi-printer-fill me-1"></i> Reportes</span>
+
+                <div class="reporte-item">
+                    <span class="reporte-label"><i class="bi bi-box-seam-fill"></i> Lista de productos</span>
+                    <div class="reporte-btns">
+                        <a href="exportar_pdf.php" target="_blank" class="btn btn-soft btn-soft-danger">
+                            <i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF
+                        </a>
+                        <a href="exportar_excel.php" class="btn btn-soft btn-soft-success">
+                            <i class="bi bi-file-earmark-excel-fill me-1"></i> Excel
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reporte-item">
+                    <span class="reporte-label"><i class="bi bi-tags-fill"></i> Lista de precios</span>
+                    <div class="reporte-btns">
+                        <a href="exportar_precios_pdf.php" target="_blank" class="btn btn-soft btn-soft-danger">
+                            <i class="bi bi-file-earmark-pdf-fill me-1"></i> PDF
+                        </a>
+                        <a href="exportar_precios_excel.php" class="btn btn-soft btn-soft-success">
+                            <i class="bi bi-file-earmark-excel-fill me-1"></i> Excel
+                        </a>
+                    </div>
                 </div>
             </div>
 

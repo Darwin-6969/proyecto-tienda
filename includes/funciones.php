@@ -248,4 +248,29 @@ function obtenerProductosPaginados($conexion, $inicio, $porPagina) {
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+// Tasa de IVA usada en los reportes de precios (15% = 0.15). Cámbiala aquí si varía.
+if (!defined('TASA_IVA')) {
+    define('TASA_IVA', 0.15);
+}
+
+// Lista de precios: productos agrupados por categoría (A-Z) y ordenados por nombre.
+// No incluye los productos 'suspendido'. Devuelve: ['CATEGORIA' => [producto, producto, ...], ...]
+function obtenerListaPrecios($conexion) {
+    $sql = "SELECT p.id, p.codigo_barras, p.nombre, p.precio_venta, p.paga_iva, p.estado,
+                   c.nombre AS categoria, m.nombre AS marca
+            FROM productos p
+            INNER JOIN categorias c ON p.categoria_id = c.id
+            INNER JOIN marcas m ON p.marca_id = m.id
+            WHERE p.estado <> 'suspendido'
+            ORDER BY c.nombre ASC, p.nombre ASC";
+    $stmt = $conexion->prepare($sql);
+    $stmt->execute();
+
+    $grupos = [];
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $fila) {
+        $grupos[$fila['categoria']][] = $fila;
+    }
+    return $grupos;
+}
 ?>

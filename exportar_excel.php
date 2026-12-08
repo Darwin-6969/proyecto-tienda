@@ -9,6 +9,7 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Style\Conditional;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\PageSetup;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
@@ -48,9 +49,9 @@ estiloCabecera($sheet, 'A1:Q1', '2C3E50');
 $sheet->getStyle('A1')->getFont()->setSize(14);
 $sheet->getRowDimension(1)->setRowHeight(26);
 
-$sheet->setCellValue('A2', 'Generado el:');
+$sheet->setCellValue('B2', 'Generado el:');
 $sheet->setCellValue('C2', date('d/m/Y H:i'));
-$sheet->setCellValue('A3', 'Tasa de IVA:');
+$sheet->setCellValue('B3', 'Tasa de IVA:');
 $sheet->setCellValue('C3', 0.15); // editable: todas las fórmulas de PVP e IVA dependen de esta celda
 $sheet->getStyle('C3')->getNumberFormat()->setFormatCode('0%');
 $sheet->getStyle('C3')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('FFF3B0');
@@ -58,7 +59,26 @@ $sheet->getStyle('C3')->getFont()->setBold(true);
 $sheet->getStyle('C3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 $sheet->setCellValue('D3', '← puedes cambiarla y se recalcula todo');
 $sheet->getStyle('D3')->getFont()->setItalic(true)->getColor()->setRGB('7F8C8D');
-$sheet->getStyle('A2:A3')->getFont()->setBold(true);
+$sheet->getStyle('B2:B3')->getFont()->setBold(true);
+$sheet->getStyle('B2:B3')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
+
+// Filas 2 y 3 más altas para dar espacio al logo (debajo de la barra del título)
+$sheet->getRowDimension(2)->setRowHeight(30);
+$sheet->getRowDimension(3)->setRowHeight(30);
+$sheet->getStyle('B2:D3')->getAlignment()->setVertical(Alignment::VERTICAL_CENTER);
+
+// LOGO de la tienda (esquina izquierda, filas 2-3)
+$rutaLogo = __DIR__ . '/img/logo.png';
+if (is_file($rutaLogo)) {
+    $logo = new Drawing();
+    $logo->setName('Logo');
+    $logo->setPath($rutaLogo);
+    $logo->setHeight(76);
+    $logo->setCoordinates('A2');
+    $logo->setOffsetX(6);
+    $logo->setOffsetY(3);
+    $logo->setWorksheet($sheet);
+}
 
 $encabezados = [
     'A' => 'ID',
@@ -171,7 +191,7 @@ $condSin->getStyle()->getFill()->setFillType(Fill::FILL_SOLID)->getEndColor()->s
 $sheet->getStyle($rangoAlerta)->setConditionalStyles([$condRep, $condSin]);
 
 // Anchos, filtro, inmovilizar encabezados e impresión
-$anchos = ['A' => 6, 'B' => 17, 'C' => 34, 'D' => 26, 'E' => 12, 'F' => 12, 'G' => 12, 'H' => 8, 'I' => 10,
+$anchos = ['A' => 9, 'B' => 17, 'C' => 34, 'D' => 26, 'E' => 12, 'F' => 12, 'G' => 12, 'H' => 8, 'I' => 10,
            'J' => 9, 'K' => 13, 'L' => 10, 'M' => 15, 'N' => 15, 'O' => 13, 'P' => 13, 'Q' => 12];
 foreach ($anchos as $col => $w) {
     $sheet->getColumnDimension($col)->setWidth($w);
