@@ -483,3 +483,132 @@ div.dataTables_wrapper div.dataTables_paginate { padding-top: .8rem; }
     .reporte-btns { width: 100%; }
     .reporte-btns .btn { flex: 1 1 0; }
 }
+
+
+/* ============================================================
+   FIX: SCROLL EN MODALES (Crear / Editar)
+   Causa: el <form> queda entre .modal-content y .modal-body, y
+   Bootstrap no puede limitar la altura del cuerpo. Se hace que el
+   form sea una columna flexible y el cuerpo tenga su propia barra.
+   ============================================================ */
+.modal-dialog-scrollable .modal-content { max-height: 100%; }
+.modal-dialog-scrollable .modal-content > form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+}
+.modal-dialog-scrollable .modal-content > form .modal-body,
+.modal-dialog-scrollable .modal-content > .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #8e4fd0 #eef1ff;
+}
+.modal-body::-webkit-scrollbar { width: 10px; }
+.modal-body::-webkit-scrollbar-track { background: #eef1ff; border-radius: 10px; }
+.modal-body::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1f3fbf, #8e4fd0);
+    border-radius: 10px;
+    border: 2px solid #eef1ff;
+}
+.modal-body::-webkit-scrollbar-thumb:hover { background: #8e4fd0; }
+
+/* ============================================================
+   NAVEGACIÓN SUPERIOR
+   ============================================================ */
+.topbar-nav { display: flex; align-items: center; gap: 6px; }
+.topbar-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: .9rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all .2s ease;
+}
+.topbar-link:hover { color: var(--brand-blue); background: #eef1ff; }
+.topbar-link.active { color: #fff; background: var(--brand-gradient); box-shadow: 0 6px 14px rgba(31, 63, 191, .25); }
+
+/* ============================================================
+   IMPORTAR DATOS
+   ============================================================ */
+.step-num {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    color: #fff;
+    background: var(--brand-gradient);
+    box-shadow: 0 6px 14px rgba(31, 63, 191, .25);
+}
+.step-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.2px; margin: 0; }
+
+.btn-soft-info { color: #1e40af; background: #dbeafe; }
+.btn-soft-info:hover { color: #fff; background: #2563eb; transform: translateY(-2px); }
+.btn-secondary-soft {
+    border: 0; border-radius: 12px; padding: 10px 20px; font-weight: 600;
+    background: #e2e8f0; color: #334155;
+}
+.btn-secondary-soft:hover { background: #cbd5e1; color: #1e293b; }
+.stat-gray { background: rgba(100, 116, 139, .12); color: #475569; }
+
+.dropzone {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; text-align: center;
+    min-height: 190px; padding: 24px;
+    border: 2px dashed #c7d2fe;
+    border-radius: 18px;
+    background: #f8faff;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--brand-purple); background: #f3ecfb; }
+.dropzone.has-file { border-style: solid; border-color: #16a34a; background: #f0fdf4; }
+.dropzone-icon { font-size: 2.6rem; color: var(--brand-purple); }
+.dropzone.has-file .dropzone-icon { color: #16a34a; }
+
+.opciones-box {
+    height: 100%;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+}
+.opciones-title { font-weight: 700; margin-bottom: 14px; }
+.opciones-box .form-check-input:checked { background-color: var(--brand-purple); border-color: var(--brand-purple); }
+
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtro {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .85rem;
+    transition: all .15s ease;
+}
+.filtro:hover { color: var(--brand-blue); border-color: #c7d2fe; }
+.filtro.active { color: #fff; background: var(--brand-gradient); border-color: transparent; }
+
+.tabla-import-wrap {
+    max-height: 460px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: #8e4fd0 #eef1ff;
+}
+.tabla-import-wrap::-webkit-scrollbar { width: 10px; height: 10px; }
+.tabla-import-wrap::-webkit-scrollbar-track { background: #eef1ff; }
+.tabla-import-wrap::-webkit-scrollbar-thumb { background: #8e4fd0; border-radius: 10px; }
+.tabla-import-wrap thead th { position: sticky; top: 0; z-index: 2; background: #f8faff; }
+.tabla-import-wrap table { min-width: 900px; }
+.fila-error td { background: #fff5f5; }
+.obs-cell { min-width: 260px; font-size: .82rem; }
+.obs { display: flex; gap: 6px; align-items: flex-start; line-height: 1.35; }
+.obs-error { color: #b91c1c; }
+.obs-aviso { color: #92400e; }
+.resultado-icon { font-size: 3.4rem; color: #16a34a; line-height: 1; }

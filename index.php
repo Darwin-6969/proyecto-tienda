@@ -40,7 +40,10 @@ $marcas = obtenerMarcas($conexion);
                     <small>Innovación en acción</small>
                 </span>
             </a>
-            <span class="topbar-tag d-none d-sm-inline-flex"><i class="bi bi-speedometer2 me-2"></i>Panel de inventario</span>
+            <div class="topbar-nav">
+                <a href="index.php" class="topbar-link active"><i class="bi bi-box-seam me-1"></i>Inventario</a>
+                <a href="importar.php" class="topbar-link"><i class="bi bi-cloud-arrow-up-fill me-1"></i>Importar datos</a>
+            </div>
         </div>
     </nav>
 
@@ -170,7 +173,10 @@ $marcas = obtenerMarcas($conexion);
                     <h2 class="panel-title"><i class="bi bi-box-seam"></i> Inventario de productos</h2>
                     <p class="panel-sub mb-0">Administra, busca y exporta todo tu catálogo en un solo lugar.</p>
                 </div>
-                <div class="panel-actions">
+                <div class="panel-actions d-flex flex-wrap gap-2">
+                    <a href="importar.php" class="btn btn-soft btn-soft-info">
+                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> Importar datos
+                    </a>
                     <button type="button" class="btn btn-brand" id="btnAbrirCrear">
                         <i class="bi bi-plus-lg me-1"></i> Nuevo producto
                     </button>
