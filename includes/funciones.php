@@ -31,7 +31,7 @@ function obtenerProductoPorId($conexion, $id) {
     $sql = "SELECT * FROM productos WHERE id = :id";
     $stmt = $conexion->prepare($sql);
     $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-    $stmt->execute();
+    $stmt->execute();    
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 

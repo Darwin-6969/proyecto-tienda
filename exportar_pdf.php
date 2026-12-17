@@ -1,5 +1,7 @@
 <?php
 // exportar_pdf.php
+require_once 'includes/auth.php';
+requerirLogin();
 require_once 'config/conexion.php';
 require_once 'includes/funciones.php';
 require_once 'libs/fpdf/fpdf.php';

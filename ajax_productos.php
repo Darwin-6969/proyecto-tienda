@@ -1,5 +1,9 @@
 <?php
 // ajax_productos.php
+require_once 'includes/auth.php';
+requerirLoginAjax();
+verificarCsrfAjax();
+
 header('Content-Type: application/json; charset=utf-8');
 
 require_once 'config/conexion.php';

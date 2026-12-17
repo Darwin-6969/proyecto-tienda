@@ -21,3 +21,15 @@ Menú superior: **Importar datos** (`importar.php`).
 | `includes/importar_funciones.php` | Lectura, validación y guardado (con transacción) |
 
 Opciones: omitir/actualizar productos con código repetido, y crear categorías/marcas nuevas automáticamente.
+
+
+## Inicio de sesión y notificaciones por correo
+- `login.php` / `registro.php` / `logout.php`: acceso a la aplicación. Todas las demás páginas exigen sesión.
+- Al iniciar sesión se envía un correo de aviso (fecha, IP y dispositivo) con **PHPMailer + SMTP**.
+- Configuración SMTP: `config/correo.php` (usa una *contraseña de aplicación* de Gmail).
+- Instalar PHPMailer: `composer require phpmailer/phpmailer`
+  (o copiar la carpeta `src` de PHPMailer en `libs/PHPMailer/src/`).
+- Errores de envío: `logs/correo_errores.log`.
+- Las tablas `cuentas_acceso` y `login_intentos` se crean solas (o con `script_usuarios.sql`). La tabla `usuarios` del script principal no se usa para el inicio de sesión.
+- Seguridad: contraseñas con `password_hash`, token CSRF, bloqueo tras 5 intentos fallidos (15 min),
+  sesión que expira a los 30 min de inactividad, cookies HttpOnly/SameSite y consultas preparadas.

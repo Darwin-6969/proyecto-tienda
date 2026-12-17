@@ -1,10 +1,13 @@
 <?php
 // index.php
+require_once 'includes/auth.php';
+requerirLogin();            // solo usuarios con sesión iniciada
 require_once 'config/conexion.php';
 require_once 'includes/funciones.php';
 
 $categorias = obtenerCategorias($conexion);
 $marcas = obtenerMarcas($conexion);
+$flash = tomarFlash();     // mensaje de bienvenida / aviso del inicio de sesión
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -12,6 +15,7 @@ $marcas = obtenerMarcas($conexion);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?php echo escapar(tokenCsrf()); ?>">
     <title>Azteca Tech | Gestión de Productos</title>
     <link rel="icon" type="image/png" href="img/logo.png">
     <!-- Tipografía moderna -->
@@ -43,6 +47,7 @@ $marcas = obtenerMarcas($conexion);
             <div class="topbar-nav">
                 <a href="index.php" class="topbar-link active"><i class="bi bi-box-seam me-1"></i>Inventario</a>
                 <a href="importar.php" class="topbar-link"><i class="bi bi-cloud-arrow-up-fill me-1"></i>Importar datos</a>
+                <?php echo authTopbarUsuarioHtml(); ?>
             </div>
         </div>
     </nav>
@@ -470,6 +475,27 @@ $marcas = obtenerMarcas($conexion);
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
     <!-- 4. SweetAlert2 JS -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        // Seguridad: token CSRF en todas las peticiones AJAX y salida si la sesión expira
+        $.ajaxSetup({ headers: { 'X-CSRF-Token': $('meta[name="csrf-token"]').attr('content') } });
+        $(document).ajaxError(function(evento, xhr) {
+            if (xhr.status === 401) {
+                window.location.href = 'login.php?motivo=expirada';
+            }
+        });
+        <?php if ($flash): ?>
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: <?php echo json_encode($flash['tipo'] === 'warning' ? 'warning' : 'success'); ?>,
+            title: <?php echo json_encode($flash['texto'], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>,
+            showConfirmButton: false,
+            timer: <?php echo $flash['tipo'] === 'warning' ? 9000 : 5000; ?>,
+            timerProgressBar: true
+        });
+        <?php endif; ?>
+    </script>
 
     <script>
         $(document).ready(function() {

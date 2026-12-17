@@ -4,7 +4,7 @@
 $host = "localhost";
 $db   = "proy_tienda";
 $user = "root";
-$pass = "";
+$pass = "root";
 $charset = "utf8mb4";
 
 try {

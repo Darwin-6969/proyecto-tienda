@@ -612,3 +612,33 @@ div.dataTables_wrapper div.dataTables_paginate { padding-top: .8rem; }
 .obs-error { color: #b91c1c; }
 .obs-aviso { color: #92400e; }
 .resultado-icon { font-size: 3.4rem; color: #16a34a; line-height: 1; }
+
+
+/* ============================================================
+   USUARIO / SALIR (barra superior)
+   ============================================================ */
+.topbar-nav { flex-wrap: wrap; justify-content: flex-end; }
+.user-chip {
+    align-items: center;
+    padding: 7px 14px;
+    margin-left: 6px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--brand-blue);
+    background: #eef1ff;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.topbar-logout {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-family: inherit;
+}
+.topbar-logout:hover { color: #b91c1c; background: #fee2e2; }
+@media (max-width: 575.98px) {
+    .topbar-link { padding: 7px 11px; font-size: .82rem; }
+}

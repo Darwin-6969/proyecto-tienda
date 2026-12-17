@@ -2,7 +2,9 @@
 // importar_ajax.php
 // accion = analizar  -> sube (o reutiliza) el Excel y devuelve la vista previa SIN guardar nada
 // accion = importar  -> guarda en la BD las filas válidas del último archivo analizado
-session_start();
+require_once 'includes/auth.php';
+requerirLoginAjax();   // 401 si no hay sesión
+verificarCsrfAjax();   // 403 si falta el token CSRF
 header('Content-Type: application/json; charset=utf-8');
 @ini_set('memory_limit', '256M');
 @set_time_limit(120);

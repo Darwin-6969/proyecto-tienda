@@ -1,5 +1,7 @@
 <?php
 // exportar_excel.php  (versión con fórmulas)
+require_once 'includes/auth.php';
+requerirLogin();
 require_once 'config/conexion.php';
 require_once 'includes/funciones.php';
 require_once 'vendor/autoload.php';

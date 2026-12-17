@@ -1,5 +1,7 @@
 <?php
 // plantilla_importacion.php -> descarga la plantilla Excel para importar productos
+require_once 'includes/auth.php';
+requerirLogin();
 require_once 'config/conexion.php';
 require_once 'includes/funciones.php';
 require_once 'vendor/autoload.php';
